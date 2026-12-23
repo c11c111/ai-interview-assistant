@@ -1,0 +1,39 @@
+# 密钥与本地配置（切勿提交）
+.env
+.env.local
+*.pem
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# 运行时数据：Chroma 向量库、上传的用户简历、会话与 SQLite 数据库、日志
+data/*
+!data/eval_queries.json
+!data/eval_results.json
+!data/sources_dump.txt
+outputs/
+instance/
+
+# 第三方知识库源数据（CC BY-NC-SA 4.0，按 README 自行下载，不随仓库分发）
+knowledge/CS-Notes-master/
+
+# 个人材料与展示产物
+.opensquilla/
+*.docx
+*_展示材料_AI面试助手系统.*
+research_presentation/*.pdf
+research_presentation/research_project_showcase.html
+_docx_extracted.txt
+_*.py
+MEMORY.md
+
+# 编辑器与工具
+.qoder*
+.vscode/
+.idea/
+.DS_Store
