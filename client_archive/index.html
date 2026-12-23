@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎤</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 模拟面试助手（客户端版）</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f2f5;min-height:100vh;color:#1a1a2e}
+.hidden{display:none!important}
+/* ---------- 登录 ---------- */
+.auth-body{background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-card{background:#fff;border-radius:18px;padding:32px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth-card h1{font-size:24px;color:#1a1a2e;text-align:center}
+.auth-card .sub{text-align:center;color:#888;font-size:13px;margin:8px 0 24px}
+.tabs{display:flex;background:#f0f2f5;border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{flex:1;border:none;background:transparent;padding:10px;border-radius:10px;font-size:15px;cursor:pointer;color:#666}
+.tabs button.active{background:#fff;color:#4a6cf7;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;color:#555;margin-bottom:6px}
+input[type=text],input[type=password]{width:100%;padding:12px 14px;border:2px solid #e8e8e8;border-radius:10px;font-size:14px;outline:none}
+input:focus{border-color:#4a6cf7}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#4a6cf7,#6366f1);color:#fff;font-weight:600}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(74,108,247,.35)}
+.btn:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.msg{min-height:22px;color:#e74c3c;font-size:13px;text-align:center;margin-top:12px}
+.msg.ok{color:#27ae60}
+/* ---------- 工作台 ---------- */
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.header h1{font-size:22px;font-weight:600}
+.header .subtitle{font-size:13px;opacity:.75;margin-top:4px}
+.header .user{font-size:14px;opacity:.9;display:flex;align-items:center;gap:10px}
+.header .btn-mini{background:#fff;color:#1a1a2e;border:none;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.header .btn-mini.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.wrap{max-width:1180px;margin:24px auto;padding:0 24px 50px;display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
+.panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.section-title{font-size:16px;font-weight:700;margin-bottom:14px;color:#1a1a2e}
+.form-row{margin-bottom:13px}
+textarea{width:100%;border:2px solid #e8e8e8;border-radius:10px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;resize:vertical;min-height:130px;line-height:1.6}
+textarea:focus{border-color:#4a6cf7}
+.file-row{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.file-btn{display:inline-block;padding:10px 16px;border:2px dashed #c0c4f0;border-radius:10px;font-size:13px;color:#4a6cf7;cursor:pointer;background:#fafbff}
+.file-btn:hover{border-color:#4a6cf7;background:#f0f2ff}
+.file-name{font-size:12px;color:#888}
+.btn-primary{background:linear-gradient(135deg,#4a6cf7,#6366f1);color:#fff;border:none;border-radius:11px;cursor:pointer;font-size:14px;padding:11px 20px;font-weight:600}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(74,108,247,.30)}
+.btn-primary:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.status{min-height:22px;color:#e74c3c;font-size:13px;margin-top:10px}
+.status.ok{color:#27ae60}
+.question-box{border:1px solid #e0e6ff;background:linear-gradient(180deg,#fafbff,#fff);border-radius:13px;padding:18px;margin:18px 0 14px}
+.question-label{font-size:12px;color:#4a6cf7;font-weight:700;margin-bottom:10px}
+.question-text{font-size:16px;font-weight:600;line-height:1.7}
+.answer-box{margin-top:14px}
+.answer-box textarea{min-height:120px}
+.feedback{margin-top:16px;padding:14px;border-radius:11px;background:#f6f7fb;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.score-card{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#e8ebff);margin-bottom:14px}
+.score-num{font-size:30px;font-weight:700;color:#4a6cf7}
+.dim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.dim-item{background:#f6f7fb;border-radius:9px;padding:9px 6px;text-align:center}
+.dim-item .name{font-size:11px;color:#777;margin-bottom:4px}
+.dim-item .value{font-size:18px;font-weight:700;color:#1a1a2e}
+.report-body{font-size:13px;line-height:1.75;color:#333}
+.report-body pre{white-space:pre-wrap;font-family:inherit;background:#f7f8fc;padding:12px;border-radius:10px}
+.history-list{margin-top:10px}
+.history-item{border:1px solid #e8e8e8;border-radius:11px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.history-item:hover{background:#fafbff}
+.history-item .info{flex:1}
+.history-item .pos{font-weight:600;font-size:14px}
+.history-item .meta{font-size:12px;color:#888;margin-top:3px}
+.history-score{font-size:20px;font-weight:700;color:#4a6cf7}
+.empty{font-size:13px;color:#999;text-align:center;padding:16px}
+.api-status{font-size:12px;color:#e67e22;margin-top:8px}
+.api-status.ok{color:#27ae60}
+/* ---------- 设置弹窗 ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(20,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal{background:#fff;border-radius:16px;padding:26px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{font-size:18px;margin-bottom:6px}
+.modal .tip{font-size:12px;color:#888;line-height:1.6;margin-bottom:14px}
+.modal .btn-row{display:flex;gap:10px;margin-top:16px}
+.modal .btn-row .btn{width:auto;flex:1;padding:11px}
+.btn-secondary{background:#eef0ff;color:#4a6cf7;border:none;border-radius:11px;cursor:pointer;font-size:14px;padding:11px;font-weight:600}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============ 登录视图 ============ -->
+<div id="viewAuth" class="auth-body hidden" style="min-height:100vh">
+  <div class="auth-card">
+    <h1>AI 智能面试助手</h1>
+    <div class="sub">客户端版 · 求职者模拟面试入口</div>
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="switchAuthTab('login')">登录</button>
+      <button id="tabRegister" onclick="switchAuthTab('register')">注册</button>
+    </div>
+    <div id="nameField" class="field hidden">
+      <label>姓名</label>
+      <input id="authName" type="text" placeholder="用于简历展示，可选">
+    </div>
+    <div class="field">
+      <label>用户名</label>
+      <input id="authUsername" type="text" placeholder="至少 2 位">
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input id="authPassword" type="password" placeholder="至少 4 位">
+    </div>
+    <button class="btn" id="authBtn" onclick="submitAuth()">登 录</button>
+    <div class="msg" id="authMsg"></div>
+    <div class="sub" style="margin-top:10px">所有数据仅保存在本机浏览器 localStorage 中</div>
+  </div>
+</div>
+
+<!-- ============ 工作台 ============ -->
+<div id="viewMain" class="hidden">
+  <div class="header">
+    <div>
+      <h1>AI 模拟面试助手</h1>
+      <div class="subtitle">客户端版：上传简历与求职方向，智能生成面试题，评估回答水平，生成改进报告</div>
+    </div>
+    <div class="user">
+      <button class="btn-mini ghost" onclick="openSettings()">⚙ API 设置</button>
+      <span id="userName"></span>
+      <button class="btn-mini" onclick="logout()">退出登录</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <div class="section-title">① 简历与求职信息</div>
+      <div class="file-row">
+        <label class="file-btn" for="pdfFile">📄 上传 PDF 简历</label>
+        <input type="file" id="pdfFile" accept=".pdf" style="display:none" onchange="uploadPdf(this)">
+        <span class="file-name" id="fileName"></span>
+      </div>
+      <div class="form-row">
+        <label>简历内容</label>
+        <textarea id="resumeText" placeholder="请粘贴简历内容，或上传 PDF 自动提取。内容越完整，出题和评估越精准。"></textarea>
+      </div>
+      <div class="form-row">
+        <label>目标岗位 / 求职方向</label>
+        <input type="text" id="jobDesc" placeholder="例如：Python 后端开发工程师" style="width:100%;padding:12px 14px;border:2px solid #e8e8e8;border-radius:10px;font-size:14px;outline:none">
+      </div>
+      <button class="btn-primary" id="startBtn" onclick="startInterview()">开始模拟面试</button>
+      <div class="status" id="startStatus"></div>
+      <div class="api-status" id="apiStatus"></div>
+
+      <div id="interviewBox" class="hidden">
+        <div class="question-box">
+          <div class="question-label">当前问题 <span id="qIndex"></span>/<span id="qTotal"></span></div>
+          <div class="question-text" id="questionText"></div>
+        </div>
+        <div class="answer-box">
+          <label>你的回答</label>
+          <textarea id="answerText" placeholder="请用自己的语言完整回答，尽量覆盖技术要点、原理和项目场景。"></textarea>
+        </div>
+        <button class="btn-primary" id="answerBtn" onclick="submitAnswer()">提交回答并查看反馈</button>
+        <div class="feedback hidden" id="feedback"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">② 面试反馈与报告</div>
+      <div id="scorePanel" class="hidden">
+        <div class="score-card">
+          <div><div class="section-title" style="margin:0">综合得分</div><div style="font-size:12px;color:#888">五维评分平均值</div></div>
+          <div class="score-num" id="totalScore">--</div>
+        </div>
+        <div class="dim-grid" id="dimGrid"></div>
+        <div class="report-body" id="reportBody"></div>
+      </div>
+      <div id="analysisBox" class="report-body" style="margin-top:10px"></div>
+
+      <div class="section-title" style="margin-top:24px">③ 历史练习与量化表现</div>
+      <div id="summary" class="empty">暂无历史记录</div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ API 设置弹窗 ============ -->
+<div id="settingsModal" class="modal-mask hidden">
+  <div class="modal">
+    <h2>⚙ API 设置</h2>
+    <div class="tip">配置后通过浏览器直接调用 DeepSeek Chat API（支持 CORS）。未配置时自动使用离线演示模式。API Key 仅保存在本机浏览器中。</div>
+    <div class="field">
+      <label>API Key</label>
+      <input type="password" id="apiKey" placeholder="sk-...">
+    </div>
+    <div class="field">
+      <label>Base URL</label>
+      <input type="text" id="apiBase" placeholder="https://api.deepseek.com">
+    </div>
+    <div class="field">
+      <label>模型</label>
+      <input type="text" id="apiModel" placeholder="deepseek-chat">
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeSettings()">取消</button>
+      <button class="btn" onclick="saveSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

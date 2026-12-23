@@ -1,0 +1,29 @@
+{
+  "_说明": "RAG 检索评估集：从 CS-Notes 170 个知识文件中挑选的代表性真实面试问题，覆盖 15+ 类别。expected_sources 为人工标注的 ground truth（期望命中的知识文件）。",
+  "queries": [
+    {"query": "TCP 三次握手的过程是怎样的", "expected_sources": ["计算机网络 - 传输层.md"]},
+    {"query": "为什么 TCP 需要四次挥手", "expected_sources": ["计算机网络 - 传输层.md"]},
+    {"query": "TCP 拥塞控制是怎么实现的", "expected_sources": ["计算机网络 - 传输层.md"]},
+    {"query": "UDP 和 TCP 有什么区别", "expected_sources": ["计算机网络 - 传输层.md"]},
+    {"query": "HTTP 和 HTTPS 有什么区别", "expected_sources": ["HTTP.md"]},
+    {"query": "B+ 树为什么适合做数据库索引", "expected_sources": ["MySQL.md"]},
+    {"query": "MySQL 索引优化有哪些方法", "expected_sources": ["MySQL.md"]},
+    {"query": "进程和线程有什么区别", "expected_sources": ["计算机操作系统 - 进程管理.md"]},
+    {"query": "进程间通信有哪些方式", "expected_sources": ["计算机操作系统 - 进程管理.md"]},
+    {"query": "死锁产生的四个必要条件是什么", "expected_sources": ["计算机操作系统 - 死锁.md"]},
+    {"query": "操作系统的内存管理方式有哪些", "expected_sources": ["计算机操作系统 - 内存管理.md"]},
+    {"query": "Redis 有哪些数据类型", "expected_sources": ["Redis.md"]},
+    {"query": "Redis 持久化方式有哪几种", "expected_sources": ["Redis.md"]},
+    {"query": "单例模式有哪几种实现方式", "expected_sources": ["单例"]},
+    {"query": "观察者模式的作用是什么", "expected_sources": ["观察者"]},
+    {"query": "反转链表怎么实现", "expected_sources": ["24. 反转链表.md"]},
+    {"query": "动态规划怎么解决斐波那契数列", "expected_sources": ["Leetcode 题解 - 动态规划.md"]},
+    {"query": "HashMap 的底层实现原理是什么", "expected_sources": ["Java 容器.md"]},
+    {"query": "JVM 的垃圾回收算法有哪些", "expected_sources": ["Java 虚拟机.md"]},
+    {"query": "快速排序的原理是什么", "expected_sources": ["算法 - 排序.md"]},
+    {"query": "Linux 下常用的命令有哪些", "expected_sources": ["Linux.md"]},
+    {"query": "Git 的 merge 和 rebase 有什么区别", "expected_sources": ["Git.md"]},
+    {"query": "XSS 攻击是什么", "expected_sources": ["攻击技术.md"]},
+    {"query": "Docker 和虚拟机有什么区别", "expected_sources": ["Docker.md"]}
+  ]
+}

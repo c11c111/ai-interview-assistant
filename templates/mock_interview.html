@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 模拟面试助手</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f2f5;min-height:100vh;color:#1a1a2e}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:18px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.header h1{font-size:22px;font-weight:600}
+.header .subtitle{font-size:13px;opacity:.75;margin-top:4px}
+.header .user{font-size:14px;opacity:.9}
+.logout{background:#fff;color:#1a1a2e;border:none;border-radius:9px;padding:8px 16px;margin-left:14px;cursor:pointer;font-weight:600}
+.wrap{max-width:1180px;margin:24px auto;padding:0 24px 50px;display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:start}
+.panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.section-title{font-size:16px;font-weight:700;margin-bottom:14px;color:#1a1a2e}
+.form-row{margin-bottom:13px}
+label{display:block;font-size:13px;color:#555;margin-bottom:6px}
+textarea,input[type=text]{width:100%;border:2px solid #e8e8e8;border-radius:10px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none}
+textarea{resize:vertical;min-height:130px;line-height:1.6}
+textarea:focus,input:focus{border-color:#4a6cf7}
+.file-row{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.file-btn{display:inline-block;padding:10px 16px;border:2px dashed #c0c4f0;border-radius:10px;font-size:13px;color:#4a6cf7;cursor:pointer;background:#fafbff}
+.file-btn:hover{border-color:#4a6cf7;background:#f0f2ff}
+.file-name{font-size:12px;color:#888}
+.btn{border:none;border-radius:11px;cursor:pointer;font-size:14px;padding:11px 20px;font-weight:600}
+.btn-primary{background:linear-gradient(135deg,#4a6cf7,#6366f1);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(74,108,247,.30)}
+.btn-primary:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-secondary{background:#eef0ff;color:#4a6cf7}
+.btn-ghost{background:#eef0ff;color:#4a6cf7;padding:7px 14px;font-size:13px}
+.last-resume-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f0f6ff;border:1px solid #d6e6ff;border-radius:10px;padding:9px 12px;margin-bottom:13px;font-size:12px;color:#3a5fa8}
+.status{min-height:22px;color:#e74c3c;font-size:13px;margin-top:10px}
+.status.ok{color:#27ae60}
+.hidden{display:none}
+.question-box{border:1px solid #e0e6ff;background:linear-gradient(180deg,#fafbff,#fff);border-radius:13px;padding:18px;margin:18px 0 14px}
+.question-label{font-size:12px;color:#4a6cf7;font-weight:700;margin-bottom:10px}
+.question-text{font-size:16px;font-weight:600;line-height:1.7}
+.answer-box{margin-top:14px}
+.answer-box textarea{min-height:120px}
+.feedback{margin-top:16px;padding:14px;border-radius:11px;background:#f6f7fb;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.score-card{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#e8ebff);margin-bottom:14px}
+.score-num{font-size:30px;font-weight:700;color:#4a6cf7}
+.dim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.dim-item{background:#f6f7fb;border-radius:9px;padding:9px 6px;text-align:center}
+.dim-item .name{font-size:11px;color:#777;margin-bottom:4px}
+.dim-item .value{font-size:18px;font-weight:700;color:#1a1a2e}
+.report-body{font-size:13px;line-height:1.75;color:#333}
+.report-body pre{white-space:pre-wrap;font-family:inherit;background:#f7f8fc;padding:12px;border-radius:10px}
+.history-list{margin-top:10px}
+.history-item{border:1px solid #e8e8e8;border-radius:11px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.history-item .info{flex:1}
+.history-item .pos{font-weight:600;font-size:14px}
+.history-item .meta{font-size:12px;color:#888;margin-top:3px}
+.history-score{font-size:20px;font-weight:700;color:#4a6cf7}
+.empty{font-size:13px;color:#999;text-align:center;padding:16px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>AI 模拟面试助手</h1>
+    <div class="subtitle">上传简历与求职方向，智能生成面试题，评估回答水平，生成改进报告</div>
+  </div>
+  <div class="user"><span id="userName"></span><button class="logout" onclick="logout()">退出登录</button></div>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="section-title">① 简历与求职信息</div>
+    <div class="file-row">
+      <label class="file-btn" for="pdfFile">📄 上传 PDF 简历</label>
+      <input type="file" id="pdfFile" accept=".pdf" style="display:none" onchange="uploadPdf(this)">
+      <span class="file-name" id="fileName"></span>
+    </div>
+    <div id="lastResumeBar" class="last-resume-bar hidden">
+      <span id="lastResumeText">检测到上次保存的简历</span>
+      <button type="button" class="btn btn-ghost" onclick="loadLastResume()">载入上次简历</button>
+    </div>
+    <div class="form-row">
+      <label>简历内容</label>
+      <textarea id="resumeText" placeholder="请粘贴简历内容，或上传 PDF 自动提取。内容越完整，出题和评估越精准。"></textarea>
+    </div>
+    <div class="form-row">
+      <label>目标岗位 / 求职方向</label>
+      <input type="text" id="jobDesc" placeholder="例如：Python 后端开发工程师">
+    </div>
+    <button class="btn btn-primary" id="startBtn" onclick="startInterview()">开始模拟面试</button>
+    <div class="status" id="startStatus"></div>
+
+    <div id="interviewBox" class="hidden">
+      <div class="question-box">
+        <div class="question-label">当前问题 <span id="qIndex"></span>/<span id="qTotal"></span></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+      <div class="answer-box">
+        <label>你的回答</label>
+        <textarea id="answerText" placeholder="请用自己的语言完整回答，尽量覆盖技术要点、原理和项目场景。"></textarea>
+      </div>
+      <button class="btn btn-primary" id="answerBtn" onclick="submitAnswer()">提交回答并查看反馈</button>
+      <div class="feedback hidden" id="feedback"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">② 面试反馈与报告</div>
+    <div id="scorePanel" class="hidden">
+      <div class="score-card">
+        <div><div class="section-title" style="margin:0">综合得分</div><div style="font-size:12px;color:#888">四维评分平均值</div></div>
+        <div class="score-num" id="totalScore">--</div>
+      </div>
+      <div class="dim-grid" id="dimGrid"></div>
+      <div class="report-body" id="reportBody"></div>
+    </div>
+    <div id="analysisBox" class="report-body" style="margin-top:10px"></div>
+
+    <div class="section-title" style="margin-top:24px">③ 历史练习与量化表现</div>
+    <div id="summary" class="empty">暂无历史记录</div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+</div>
+
+<script>
+let sessionId = null;
+let questions = [];
+let currentIndex = 0;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+async function api(url, options) {
+  const resp = await fetch(url, options || {});
+  let data = {};
+  try { data = await resp.json(); } catch(e) {}
+  if (!resp.ok || data.error) throw new Error(data.error || '请求失败');
+  return data;
+}
+
+async function initUser() {
+  try {
+    const data = await api('/api/auth/me');
+    document.getElementById('userName').textContent = data.user.name || data.user.username;
+  } catch(e) {
+    location.href = '/login';
+    return;
+  }
+  await loadProfile();
+  await loadHistory();
+}
+
+async function loadProfile() {
+  try {
+    const data = await api('/api/candidate/profile');
+    if (!data.has_resume) return;
+    const bar = document.getElementById('lastResumeBar');
+    const txt = document.getElementById('lastResumeText');
+    let extra = '';
+    if (data.last_avg_score != null) extra = `｜上次平均分 ${data.last_avg_score}`;
+    txt.textContent = `检测到上次保存的简历（更新于 ${data.updated_at || '未知'}${extra}）`;
+    bar.classList.remove('hidden');
+    // 暂存完整简历，供"载入"按钮使用
+    window._lastResume = data.resume || '';
+    window._lastJob = data.job_description || '';
+  } catch(e) {
+    // 无画像或无网络时静默忽略
+  }
+}
+
+function loadLastResume() {
+  if (window._lastResume) {
+    document.getElementById('resumeText').value = window._lastResume;
+  }
+  if (window._lastJob) {
+    document.getElementById('jobDesc').value = window._lastJob;
+  }
+  document.getElementById('lastResumeBar').classList.add('hidden');
+  const status = document.getElementById('startStatus');
+  status.className = 'status ok';
+  status.textContent = '已载入上次简历，可直接开始或修改后开始';
+}
+
+async function logout() {
+  try { await fetch('/api/auth/logout', {method:'POST'}); } catch(e) {}
+  location.href = '/login';
+}
+
+async function uploadPdf(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  document.getElementById('fileName').textContent = file.name;
+  const fd = new FormData();
+  fd.append('file', file);
+  const status = document.getElementById('startStatus');
+  status.className = 'status';
+  status.textContent = '正在提取 PDF...';
+  try {
+    const resp = await fetch('/api/upload_resume', {method:'POST', body: fd});
+    const data = await resp.json();
+    if (!resp.ok || data.error) throw new Error(data.error || '提取失败');
+    document.getElementById('resumeText').value = data.text || '';
+    status.className = 'status ok';
+    status.textContent = 'PDF 提取成功';
+  } catch(e) {
+    status.textContent = e.message || 'PDF 提取失败';
+  }
+}
+
+async function startInterview() {
+  const resume = document.getElementById('resumeText').value.trim();
+  const job = document.getElementById('jobDesc').value.trim() || '通用岗位';
+  const status = document.getElementById('startStatus');
+  status.className = 'status';
+  if (!resume) {
+    status.textContent = '请先填写简历内容或上传 PDF';
+    return;
+  }
+  const btn = document.getElementById('startBtn');
+  btn.disabled = true;
+  status.textContent = 'AI 正在分析简历并生成面试题，请稍候...';
+  try {
+    const data = await api('/api/candidate/practice/start', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({resume: resume, job_description: job})
+    });
+    sessionId = data.session_id;
+    questions = data.questions || [];
+    currentIndex = 0;
+    document.getElementById('qTotal').textContent = questions.length;
+    document.getElementById('interviewBox').classList.remove('hidden');
+    document.getElementById('scorePanel').classList.add('hidden');
+    document.getElementById('feedback').classList.add('hidden');
+    document.getElementById('analysisBox').innerHTML = '';
+    showQuestion();
+    renderAnalysis(data.resume_analysis);
+    status.className = 'status ok';
+    status.textContent = '已生成 ' + questions.length + ' 道面试题';
+  } catch(e) {
+    status.textContent = e.message || '生成失败';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showQuestion() {
+  if (questions.length === 0) return;
+  const idx = Math.min(currentIndex, questions.length - 1);
+  document.getElementById('qIndex').textContent = idx + 1;
+  document.getElementById('questionText').textContent = questions[idx].text || String(questions[idx]);
+  document.getElementById('answerText').value = '';
+  document.getElementById('answerText').focus();
+}
+
+async function submitAnswer() {
+  const answer = document.getElementById('answerText').value.trim();
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback';
+  if (!sessionId) {
+    feedback.classList.remove('hidden');
+    feedback.textContent = '请先开始模拟面试';
+    return;
+  }
+  if (!answer) {
+    feedback.classList.remove('hidden');
+    feedback.textContent = '请先输入回答';
+    return;
+  }
+  const btn = document.getElementById('answerBtn');
+  btn.disabled = true;
+  feedback.classList.remove('hidden');
+  feedback.textContent = 'AI 正在检索知识库并评估回答...';
+  try {
+    const data = await api('/api/candidate/practice/answer', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({session_id: sessionId, answer: answer})
+    });
+    feedback.textContent = data.feedback || '已完成';
+    renderScore(data.scores, data.total_score);
+    if (data.is_complete) {
+      document.getElementById('interviewBox').classList.add('hidden');
+      renderReport(data.report);
+      await loadHistory();
+    } else {
+      currentIndex = data.current_index || (currentIndex + 1);
+      if (data.next_question) {
+        document.getElementById('questionText').textContent = data.next_question;
+        document.getElementById('qIndex').textContent = currentIndex + 1;
+      }
+    }
+  } catch(e) {
+    feedback.textContent = e.message || '评估失败';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderAnalysis(text) {
+  const box = document.getElementById('analysisBox');
+  if (!text) return;
+  try {
+    const obj = JSON.parse(text);
+    const skills = Array.isArray(obj.skills) ? obj.skills.join('、') : '';
+    const strengths = Array.isArray(obj.strengths) ? obj.strengths.join('、') : '';
+    const weaknesses = Array.isArray(obj.weaknesses) ? obj.weaknesses.join('、') : '';
+    let html = '<div class="section-title">简历分析摘要</div>';
+    if (skills) html += '<p>技术栈：' + esc(skills) + '</p>';
+    if (strengths) html += '<p>优势：' + esc(strengths) + '</p>';
+    if (weaknesses) html += '<p>待提升：' + esc(weaknesses) + '</p>';
+    box.innerHTML = html;
+  } catch(e) {
+    box.innerHTML = '<div class="section-title">简历分析摘要</div><p>' + esc(text) + '</p>';
+  }
+}
+
+function renderScore(scores, total) {
+  const panel = document.getElementById('scorePanel');
+  panel.classList.remove('hidden');
+  document.getElementById('totalScore').textContent = total || '--';
+  const grid = document.getElementById('dimGrid');
+  grid.innerHTML = '';
+  if (scores && typeof scores === 'object') {
+    const labels = {technical_accuracy:'技术准确性', communication:'表达沟通', depth_breadth:'深度与广度', problem_solving:'问题解决能力'};
+    Object.keys(labels).forEach(function(k) {
+      const item = document.createElement('div');
+      item.className = 'dim-item';
+      item.innerHTML = '<div class="name">' + labels[k] + '</div><div class="value">' + (scores[k] != null ? scores[k] : '--') + '</div>';
+      grid.appendChild(item);
+    });
+  }
+}
+
+function renderReport(md) {
+  const body = document.getElementById('reportBody');
+  if (window.marked && md) {
+    body.innerHTML = marked.parse(md);
+  } else {
+    body.innerHTML = '<pre>' + esc(md || '无报告内容') + '</pre>';
+  }
+}
+
+async function loadHistory() {
+  const summaryEl = document.getElementById('summary');
+  const listEl = document.getElementById('historyList');
+  try {
+    const data = await api('/api/candidate/mock/history');
+    const list = data.history || [];
+    const s = data.summary || {};
+    summaryEl.className = 'empty';
+    summaryEl.textContent = s.total
+      ? '已完成 ' + s.total + ' 次练习，平均分 ' + (s.average_score || '--') + ' / 10'
+      : '暂无历史记录';
+    listEl.innerHTML = '';
+    list.forEach(function(item) {
+      const div = document.createElement('div');
+      div.className = 'history-item';
+      div.innerHTML = '<div class="info"><div class="pos">' + esc(item.position || '通用岗位') + '</div><div class="meta">' + esc(item.created_at || '') + '</div></div><div class="history-score">' + (item.score != null ? item.score : '--') + '</div>';
+      div.onclick = function() { renderReport(item.report || '暂无报告'); document.getElementById('scorePanel').classList.remove('hidden'); };
+      listEl.appendChild(div);
+    });
+  } catch(e) {
+    summaryEl.textContent = '历史记录加载失败';
+  }
+}
+
+initUser();
+</script>
+</body>
+</html>

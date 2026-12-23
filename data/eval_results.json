@@ -1,0 +1,449 @@
+{
+  "metrics": {
+    "n_queries": 24,
+    "recall_at_1": 0.625,
+    "recall_at_3": 0.9167,
+    "recall_at_5": 0.9583,
+    "mrr_at_5": 0.7653,
+    "avg_top1_score": 0.6781,
+    "elapsed_seconds": 5.5,
+    "hit_queries": [
+      "TCP 三次握手的过程是怎样的",
+      "为什么 TCP 需要四次挥手",
+      "TCP 拥塞控制是怎么实现的",
+      "UDP 和 TCP 有什么区别",
+      "HTTP 和 HTTPS 有什么区别",
+      "B+ 树为什么适合做数据库索引",
+      "MySQL 索引优化有哪些方法",
+      "进程和线程有什么区别",
+      "进程间通信有哪些方式",
+      "死锁产生的四个必要条件是什么",
+      "操作系统的内存管理方式有哪些",
+      "Redis 有哪些数据类型",
+      "Redis 持久化方式有哪几种",
+      "单例模式有哪几种实现方式",
+      "观察者模式的作用是什么",
+      "动态规划怎么解决斐波那契数列",
+      "HashMap 的底层实现原理是什么",
+      "JVM 的垃圾回收算法有哪些",
+      "快速排序的原理是什么",
+      "Linux 下常用的命令有哪些",
+      "Git 的 merge 和 rebase 有什么区别",
+      "XSS 攻击是什么",
+      "Docker 和虚拟机有什么区别"
+    ],
+    "miss_queries": [
+      "反转链表怎么实现"
+    ]
+  },
+  "details": [
+    {
+      "query": "TCP 三次握手的过程是怎样的",
+      "expected_sources": [
+        "计算机网络 - 传输层.md"
+      ],
+      "hit_rank": 2,
+      "top1_score": 0.6507,
+      "top1_source": "计算机网络 - 应用层.md",
+      "top1_section": "Web 页面请求过程 / 4. HTTP 请求页面",
+      "top5_sources": [
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 传输层.md",
+        "HTTP.md"
+      ]
+    },
+    {
+      "query": "为什么 TCP 需要四次挥手",
+      "expected_sources": [
+        "计算机网络 - 传输层.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6429,
+      "top1_source": "计算机网络 - 传输层.md",
+      "top1_section": "TCP 的四次挥手",
+      "top5_sources": [
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 目录.md"
+      ]
+    },
+    {
+      "query": "TCP 拥塞控制是怎么实现的",
+      "expected_sources": [
+        "计算机网络 - 传输层.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.7161,
+      "top1_source": "计算机网络 - 传输层.md",
+      "top1_section": "TCP 拥塞控制",
+      "top5_sources": [
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 应用层.md"
+      ]
+    },
+    {
+      "query": "UDP 和 TCP 有什么区别",
+      "expected_sources": [
+        "计算机网络 - 传输层.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6644,
+      "top1_source": "计算机网络 - 传输层.md",
+      "top1_section": "UDP 和 TCP 的特点",
+      "top5_sources": [
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 应用层.md",
+        "计算机网络 - 链路层.md",
+        "计算机网络 - 应用层.md"
+      ]
+    },
+    {
+      "query": "HTTP 和 HTTPS 有什么区别",
+      "expected_sources": [
+        "HTTP.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6014,
+      "top1_source": "HTTP.md",
+      "top1_section": "六、HTTPS",
+      "top5_sources": [
+        "HTTP.md",
+        "HTTP.md",
+        "计算机网络 - 应用层.md",
+        "HTTP.md",
+        "HTTP.md"
+      ]
+    },
+    {
+      "query": "B+ 树为什么适合做数据库索引",
+      "expected_sources": [
+        "MySQL.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.7526,
+      "top1_source": "MySQL.md",
+      "top1_section": "一、索引 / B+ Tree 原理",
+      "top5_sources": [
+        "MySQL.md",
+        "MySQL.md",
+        "设计模式 - 组合.md",
+        "Leetcode 题解 - 树.md",
+        "Leetcode 题解 - 树.md"
+      ]
+    },
+    {
+      "query": "MySQL 索引优化有哪些方法",
+      "expected_sources": [
+        "MySQL.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.719,
+      "top1_source": "MySQL.md",
+      "top1_section": "参考资料",
+      "top5_sources": [
+        "MySQL.md",
+        "MySQL.md",
+        "MySQL.md",
+        "MySQL.md",
+        "MySQL.md"
+      ]
+    },
+    {
+      "query": "进程和线程有什么区别",
+      "expected_sources": [
+        "计算机操作系统 - 进程管理.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6903,
+      "top1_source": "计算机操作系统 - 进程管理.md",
+      "top1_section": "进程通信",
+      "top5_sources": [
+        "计算机操作系统 - 进程管理.md",
+        "计算机网络 - 传输层.md",
+        "计算机操作系统 - 进程管理.md",
+        "Java 并发.md",
+        "计算机操作系统 - 进程管理.md"
+      ]
+    },
+    {
+      "query": "进程间通信有哪些方式",
+      "expected_sources": [
+        "计算机操作系统 - 进程管理.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.7566,
+      "top1_source": "计算机操作系统 - 进程管理.md",
+      "top1_section": "进程通信",
+      "top5_sources": [
+        "计算机操作系统 - 进程管理.md",
+        "Java 并发.md",
+        "计算机网络 - 传输层.md",
+        "计算机网络 - 概述.md",
+        "计算机操作系统 - 进程管理.md"
+      ]
+    },
+    {
+      "query": "死锁产生的四个必要条件是什么",
+      "expected_sources": [
+        "计算机操作系统 - 死锁.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.7577,
+      "top1_source": "计算机操作系统 - 死锁.md",
+      "top1_section": "处理方法",
+      "top5_sources": [
+        "计算机操作系统 - 死锁.md",
+        "计算机操作系统 - 死锁.md",
+        "计算机操作系统 - 死锁.md",
+        "Java 虚拟机.md",
+        "计算机操作系统 - 死锁.md"
+      ]
+    },
+    {
+      "query": "操作系统的内存管理方式有哪些",
+      "expected_sources": [
+        "计算机操作系统 - 内存管理.md"
+      ],
+      "hit_rank": 2,
+      "top1_score": 0.724,
+      "top1_source": "计算机操作系统 - 目录.md",
+      "top1_section": "计算机操作系统",
+      "top5_sources": [
+        "计算机操作系统 - 目录.md",
+        "计算机操作系统 - 内存管理.md",
+        "计算机操作系统 - 概述.md",
+        "计算机操作系统 - 内存管理.md",
+        "SQL 语法.md"
+      ]
+    },
+    {
+      "query": "Redis 有哪些数据类型",
+      "expected_sources": [
+        "Redis.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.746,
+      "top1_source": "Redis.md",
+      "top1_section": "一、概述",
+      "top5_sources": [
+        "Redis.md",
+        "Redis.md",
+        "Redis.md",
+        "Redis.md",
+        "Redis.md"
+      ]
+    },
+    {
+      "query": "Redis 持久化方式有哪几种",
+      "expected_sources": [
+        "Redis.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.7447,
+      "top1_source": "Redis.md",
+      "top1_section": "八、持久化",
+      "top5_sources": [
+        "Redis.md",
+        "Redis.md",
+        "Redis.md",
+        "Redis.md",
+        "Redis.md"
+      ]
+    },
+    {
+      "query": "单例模式有哪几种实现方式",
+      "expected_sources": [
+        "单例"
+      ],
+      "hit_rank": 5,
+      "top1_score": 0.6656,
+      "top1_source": "设计模式.md",
+      "top1_section": "1. 单例（Singleton） / Examples",
+      "top5_sources": [
+        "设计模式.md",
+        "设计模式.md",
+        "设计模式.md",
+        "设计模式.md",
+        "设计模式  - 单例.md"
+      ]
+    },
+    {
+      "query": "观察者模式的作用是什么",
+      "expected_sources": [
+        "观察者"
+      ],
+      "hit_rank": 3,
+      "top1_score": 0.5889,
+      "top1_source": "设计模式.md",
+      "top1_section": "7. 观察者（Observer） / Intent",
+      "top5_sources": [
+        "设计模式.md",
+        "设计模式.md",
+        "设计模式 - 观察者.md",
+        "Java 基础.md",
+        "设计模式.md"
+      ]
+    },
+    {
+      "query": "反转链表怎么实现",
+      "expected_sources": [
+        "24. 反转链表.md"
+      ],
+      "hit_rank": null,
+      "top1_score": 0.6693,
+      "top1_source": "Leetcode 题解 - 链表.md",
+      "top1_section": "Leetcode 题解 - 链表",
+      "top5_sources": [
+        "Leetcode 题解 - 链表.md",
+        "设计模式.md",
+        "计算机操作系统 - 链接.md",
+        "Redis.md",
+        "算法 - 并查集.md"
+      ]
+    },
+    {
+      "query": "动态规划怎么解决斐波那契数列",
+      "expected_sources": [
+        "Leetcode 题解 - 动态规划.md"
+      ],
+      "hit_rank": 2,
+      "top1_score": 0.6887,
+      "top1_source": "10.1 斐波那契数列.md",
+      "top1_section": "斐波那契数列",
+      "top5_sources": [
+        "10.1 斐波那契数列.md",
+        "Leetcode 题解 - 动态规划.md",
+        "Leetcode 题解 - 动态规划.md",
+        "Leetcode 题解 - 目录.md",
+        "11. 旋转数组的最小数字.md"
+      ]
+    },
+    {
+      "query": "HashMap 的底层实现原理是什么",
+      "expected_sources": [
+        "Java 容器.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6273,
+      "top1_source": "Java 容器.md",
+      "top1_section": "参考资料",
+      "top5_sources": [
+        "Java 容器.md",
+        "Java 基础.md",
+        "Java 容器.md",
+        "30. 包含 min 函数的栈.md",
+        "Java 容器.md"
+      ]
+    },
+    {
+      "query": "JVM 的垃圾回收算法有哪些",
+      "expected_sources": [
+        "Java 虚拟机.md"
+      ],
+      "hit_rank": 3,
+      "top1_score": 0.6487,
+      "top1_source": "Java 容器.md",
+      "top1_section": "三、源码分析 / WeakHashMap",
+      "top5_sources": [
+        "Java 容器.md",
+        "Java 基础.md",
+        "Java 虚拟机.md",
+        "Java 容器.md",
+        "Java 容器.md"
+      ]
+    },
+    {
+      "query": "快速排序的原理是什么",
+      "expected_sources": [
+        "算法 - 排序.md"
+      ],
+      "hit_rank": 2,
+      "top1_score": 0.7199,
+      "top1_source": "Leetcode 题解 - 排序.md",
+      "top1_section": "快速选择",
+      "top5_sources": [
+        "Leetcode 题解 - 排序.md",
+        "算法 - 排序.md",
+        "算法 - 排序.md",
+        "算法 - 排序.md",
+        "算法 - 排序.md"
+      ]
+    },
+    {
+      "query": "Linux 下常用的命令有哪些",
+      "expected_sources": [
+        "Linux.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.6299,
+      "top1_source": "Linux.md",
+      "top1_section": "前言",
+      "top5_sources": [
+        "Linux.md",
+        "Linux.md",
+        "Linux.md",
+        "计算机操作系统 - 概述.md",
+        "Linux.md"
+      ]
+    },
+    {
+      "query": "Git 的 merge 和 rebase 有什么区别",
+      "expected_sources": [
+        "Git.md"
+      ],
+      "hit_rank": 2,
+      "top1_score": 0.6322,
+      "top1_source": "Redis.md",
+      "top1_section": "五、Redis 与 Memcached",
+      "top5_sources": [
+        "Redis.md",
+        "Git.md",
+        "Git.md",
+        "Git.md",
+        "Git.md"
+      ]
+    },
+    {
+      "query": "XSS 攻击是什么",
+      "expected_sources": [
+        "攻击技术.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.4726,
+      "top1_source": "攻击技术.md",
+      "top1_section": "二、跨站请求伪造",
+      "top5_sources": [
+        "攻击技术.md",
+        "攻击技术.md",
+        "设计模式 - 访问者.md",
+        "攻击技术.md",
+        "设计模式.md"
+      ]
+    },
+    {
+      "query": "Docker 和虚拟机有什么区别",
+      "expected_sources": [
+        "Docker.md"
+      ],
+      "hit_rank": 1,
+      "top1_score": 0.766,
+      "top1_source": "Docker.md",
+      "top1_section": "二、与虚拟机的比较",
+      "top5_sources": [
+        "Docker.md",
+        "Docker.md",
+        "Docker.md",
+        "Docker.md",
+        "Docker.md"
+      ]
+    }
+  ]
+}
